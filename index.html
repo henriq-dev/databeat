@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#050813">
 
   <link rel="stylesheet" href="assets/style.8c1b838ed3f4d57d.css">
-  <link rel="stylesheet" href="assets/responsive.3b9c15adff79b22f.css">
+  <link rel="stylesheet" href="assets/responsive.576cc7ebca13be91.css">
   <!-- defer: o JS só roda depois que o HTML inteiro foi lido -->
-  <script src="assets/script.d56da0370a0934c3.js" defer></script>
+  <script src="assets/script.58a09c3a1a27038a.js" defer></script>
 </head>
 
 <body>
@@ -141,7 +141,7 @@
             <div>
               <p class="eyebrow">Trilha sonora · escolha seu clima</p>
               <h2 id="music-title">Música para acompanhar seus estudos</h2>
-              <p>Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. A lista avança sozinha, cruza suavemente entre faixas e recomeça ao fim; só toca quando você aperta Tocar.</p>
+              <p>Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. A lista avança sozinha, cruza suavemente entre faixas e recomeça ao fim; tentamos iniciar a música ao abrir, mas alguns navegadores exigem que você aperte Tocar música.</p>
             </div>
             <div class="music-player__equalizer" id="music-equalizer" role="img" aria-label="Equalizador parado">
               <span></span><span></span><span></span><span></span><span></span>
@@ -151,7 +151,7 @@
           <div class="music-player__controls">
             <button class="btn btn--primary music-player__toggle" id="music-toggle" type="button" aria-pressed="false">
               <span id="music-button-icon" aria-hidden="true">▶</span>
-              <span id="music-button-label">Tocar</span>
+              <span id="music-button-label">Tocar música</span>
             </button>
             <label class="sr-only" for="music-track">Escolher uma trilha</label>
             <select id="music-track">
@@ -178,7 +178,7 @@
             <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.35">
           </div>
 
-          <p class="music-player__status" id="music-status" role="status" aria-live="polite">Pausado. Escolha uma trilha e aperte Tocar; não há reprodução automática.</p>
+          <p class="music-player__status" id="music-status" role="status" aria-live="polite">Tentando iniciar a trilha. Se o navegador bloquear, aperte Tocar música.</p>
           <audio id="music-audio" preload="none"></audio>
         </div>
       </div>

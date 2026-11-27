@@ -16,6 +16,6 @@ RECURSOS EDUCACIONAIS
 - Desafios com dicas graduais, feedback e explicações.
 - Glossário pesquisável de conceitos como PK, FK, SGBD, índice, JOIN e consultas parametrizadas.
 - Seção de segurança com prevenção de SQL injection, backups restauráveis, privacidade e menor privilégio.
-- Player com cinco faixas instrumentais originais. Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. Avança automaticamente, usa uma transição curta entre faixas e recomeça a lista ao final; também permite escolher a faixa, pausar, ajustar o volume e avançar na posição. A música não começa até apertar Tocar.
+- Player com cinco faixas instrumentais originais. Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. Tenta iniciar a primeira faixa ao abrir o site, avança automaticamente, usa uma transição curta entre faixas e recomeça a lista ao final; também permite escolher a faixa, pausar, ajustar o volume e avançar na posição. Alguns navegadores bloqueiam autoplay com som; nesse caso, aperte Tocar música.
 - Equalizador decorativo em ciano e violeta que anima durante a reprodução e respeita a configuração de movimento reduzido.
 - O CSS responsivo complementa a folha de estilos-base e inclui duas colunas no glossário entre 900 e 1023 px, além de containers progressivamente mais largos a partir de 1600 px.
