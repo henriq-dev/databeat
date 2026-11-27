@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Banco de Dados em Movimento | Curso Técnico em Informática</title>
+  <meta name="description" content="Site educacional responsivo sobre bancos de dados: modelagem, SQL, glossário interativo, consultas parametrizadas, backups, privacidade e desafios práticos.">
+  <meta name="theme-color" content="#050813">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <!-- defer: o JS só roda depois que o HTML inteiro foi lido -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Barra de progresso da página (animada com transform) -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <!-- Brilho suave que segue o cursor (só aparece em telas com mouse) -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header" id="topo">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="logo" aria-label="Banco de Dados em Movimento — início">
+        <span class="logo__icon" aria-hidden="true">◈</span>
+        <span>Dados<strong>Vivos</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="#trilhas">Trilhas</a>
+        <a href="#jornada">Jornada</a>
+        <a href="#dado-info">Dados</a>
+        <a href="#modelagem">Modelagem</a>
+        <a href="#pilares">Pilares</a>
+        <a href="#glossario">Glossário</a>
+        <a href="#acid">ACID</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#join">JOIN</a>
+        <a href="#indice">Índice</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <!-- Canvas: rede de partículas conectadas (desenhada pelo JS) -->
+      <canvas class="hero__canvas" id="rede" aria-hidden="true"></canvas>
+      <!-- Grade tecnológica em movimento (só CSS) -->
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="eyebrow" data-reveal>Banco de Dados · Curso Técnico em Informática</p>
+
+        <h1 id="hero-titulo" data-reveal>
+          <span class="gradient-text"><span id="typewriter">Organize Dados</span><span class="caret" aria-hidden="true"></span></span>
+        </h1>
+
+        <p class="hero__subtitle" data-reveal>
+          Todo app, loja e sistema escolar guarda informações em um banco de dados. Aqui você vê isso em movimento, do primeiro pacote de dados até o seu primeiro <code>SELECT</code>.
+        </p>
+
+        <div class="hero__actions" data-reveal>
+          <a href="#trilhas" class="btn btn--primary">Escolher uma trilha <span aria-hidden="true">↓</span></a>
+          <a href="#laboratorio" class="btn btn--ghost">Ir ao laboratório</a>
+          <a href="#trilha-sonora" class="btn btn--ghost">Ouvir música</a>
+        </div>
+
+        <!-- Diagrama SVG animado: App → Servidor → Banco → resposta -->
+        <figure class="flow glass" data-reveal aria-label="Diagrama animado: um app envia pacotes de dados ao servidor, que consulta o banco de dados e devolve a resposta">
+          <svg class="flow__svg" id="flow-svg" viewBox="0 0 900 260" role="img" aria-labelledby="flow-title">
+            <title id="flow-title">Fluxo de dados entre aplicação, servidor e banco de dados</title>
+            <defs>
+              <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Linhas de conexão: ida (em cima) e volta (embaixo). O pathLength normalizado facilita o stroke-dashoffset -->
+            <path id="rota-ida-1"   class="trilho" d="M170 105 L370 105" />
+            <path id="rota-ida-2"   class="trilho" d="M530 105 L730 105" />
+            <path id="rota-volta-2" class="trilho" d="M730 155 L530 155" />
+            <path id="rota-volta-1" class="trilho" d="M370 155 L170 155" />
+
+            <!-- "Fios" que se desenham por stroke-dashoffset -->
+            <path class="fio fio--ida"   data-fio="0" d="M170 105 L370 105" pathLength="100"/>
+            <path class="fio fio--ida"   data-fio="1" d="M530 105 L730 105" pathLength="100"/>
+            <path class="fio fio--volta" data-fio="2" d="M730 155 L530 155" pathLength="100"/>
+            <path class="fio fio--volta" data-fio="3" d="M370 155 L170 155" pathLength="100"/>
+
+            <!-- Nós -->
+            <g class="no" data-no="0" transform="translate(30 60)">
+              <rect width="140" height="140" rx="22"/>
+              <text x="70" y="75" class="no__emoji">📱</text>
+              <text x="70" y="108" class="no__nome">Aplicação</text>
+              <text x="70" y="126" class="no__sub">o que o usuário vê</text>
+            </g>
+            <g class="no" data-no="1" transform="translate(380 60)">
+              <rect width="140" height="140" rx="22"/>
+              <text x="70" y="75" class="no__emoji">🖥️</text>
+              <text x="70" y="108" class="no__nome">Servidor</text>
+              <text x="70" y="126" class="no__sub">monta o SQL</text>
+            </g>
+            <g class="no" data-no="2" transform="translate(730 60)">
+              <rect width="140" height="140" rx="22"/>
+              <text x="70" y="75" class="no__emoji">🗄️</text>
+              <text x="70" y="108" class="no__nome">Banco de Dados</text>
+              <text x="70" y="126" class="no__sub">guarda tudo</text>
+            </g>
+
+            <!-- Pacote de dados: ponto luminoso que viaja (movido pelo JS com transform) -->
+            <g id="pacote" class="pacote" filter="url(#brilho)">
+              <circle r="9"/>
+              <circle r="4" class="pacote__miolo"/>
+            </g>
+          </svg>
+
+          <figcaption class="flow__caption">
+            <span id="flow-texto">1. O app envia um pedido.</span>
+            <code id="flow-msg">GET /alunos</code>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== PLAYER DE TRILHAS ORIGINAIS ===================== -->
+    <section class="music-section" id="trilha-sonora" aria-labelledby="music-title">
+      <div class="container">
+        <div class="music-player glass" data-reveal>
+          <header class="music-player__intro">
+            <div>
+              <p class="eyebrow">Trilha sonora · escolha seu clima</p>
+              <h2 id="music-title">Música para acompanhar seus estudos</h2>
+              <p>Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. A lista avança sozinha, cruza suavemente entre faixas e recomeça ao fim; só toca quando você aperta Tocar.</p>
+            </div>
+            <div class="music-player__equalizer" id="music-equalizer" role="img" aria-label="Equalizador parado">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </header>
+
+          <div class="music-player__controls">
+            <button class="btn btn--primary music-player__toggle" id="music-toggle" type="button" aria-pressed="false">
+              <span id="music-button-icon" aria-hidden="true">▶</span>
+              <span id="music-button-label">Tocar</span>
+            </button>
+            <label class="sr-only" for="music-track">Escolher uma trilha</label>
+            <select id="music-track">
+              <option value="audio/piano-ambiente.mp3">Piano ambiente</option>
+              <option value="audio/lofi-estudo.mp3">Lo-fi para estudar</option>
+              <option value="audio/synth-tecnologico.mp3">Synth tecnológico</option>
+              <option value="audio/aventura-fantastica.mp3">Aventura fantástica · flauta e harpa</option>
+              <option value="audio/chiptune-retro.mp3">Chiptune retrô · 8-bit</option>
+            </select>
+          </div>
+
+          <div class="music-player__timeline">
+            <label class="sr-only" for="music-seek">Posição na faixa</label>
+            <input id="music-seek" type="range" min="0" max="100" step="0.1" value="0" disabled>
+            <div class="music-player__time" aria-label="Tempo da faixa">
+              <output id="music-time-current" for="music-seek">0:00</output>
+              <span aria-hidden="true">/</span>
+              <output id="music-time-duration">0:00</output>
+            </div>
+          </div>
+
+          <div class="music-player__volume">
+            <label for="music-volume">Volume <output id="music-volume-value" for="music-volume">35%</output></label>
+            <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.35">
+          </div>
+
+          <p class="music-player__status" id="music-status" role="status" aria-live="polite">Pausado. Escolha uma trilha e aperte Tocar; não há reprodução automática.</p>
+          <audio id="music-audio" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRILHAS POR NÍVEL ===================== -->
+    <section class="section pathways" id="trilhas" aria-labelledby="trilhas-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Seu caminho de aprendizagem</p>
+          <h2 id="trilhas-titulo">Escolha uma trilha</h2>
+          <p>Comece pelo básico ou vá direto ao tema que procura. Os tempos são estimativas e consideram a leitura, a exploração dos exemplos e os desafios disponíveis em cada etapa.</p>
+        </header>
+
+        <div class="grid grid--3 stagger">
+          <article class="path-card glass" data-reveal>
+            <div class="path-card__head">
+              <div><p class="path-card__level">Nível 1</p><h3>Fundamentos</h3></div>
+              <span class="path-card__time">18 min</span>
+            </div>
+            <p class="path-card__goal">Objetivo: entender o que um banco guarda e como os dados chegam até ele.</p>
+            <ol class="path-list">
+              <li><a class="path-step" href="#jornada"><span class="path-step__head"><strong>A jornada de um clique</strong><time datetime="PT5M">5 min</time></span><span class="path-step__goal">Objetivo: acompanhar app, servidor e banco numa operação.</span></a></li>
+              <li><a class="path-step" href="#dado-info"><span class="path-step__head"><strong>Dado × informação</strong><time datetime="PT5M">5 min</time></span><span class="path-step__goal">Objetivo: reconhecer como o contexto dá significado aos valores.</span></a></li>
+              <li><a class="path-step" href="#modelagem"><span class="path-step__head"><strong>Modelagem em 3 etapas</strong><time datetime="PT8M">8 min</time></span><span class="path-step__goal">Objetivo: diferenciar modelos conceitual, lógico e físico.</span></a></li>
+            </ol>
+          </article>
+
+          <article class="path-card glass" data-reveal>
+            <div class="path-card__head">
+              <div><p class="path-card__level">Nível 2</p><h3>Prática com SQL e transações</h3></div>
+              <span class="path-card__time">26 min</span>
+            </div>
+            <p class="path-card__goal">Objetivo: conhecer SGBDs, garantias de transação e comandos SQL básicos.</p>
+            <ol class="path-list">
+              <li><a class="path-step" href="#pilares"><span class="path-step__head"><strong>SGBDs e tipos de banco</strong><time datetime="PT6M">6 min</time></span><span class="path-step__goal">Objetivo: comparar SQL e NoSQL e reconhecer SGBDs comuns.</span></a></li>
+              <li><a class="path-step" href="#acid"><span class="path-step__head"><strong>ACID e atomicidade</strong><time datetime="PT10M">10 min</time></span><span class="path-step__goal">Objetivo: explicar COMMIT e ROLLBACK numa transação.</span></a></li>
+              <li><a class="path-step" href="#laboratorio"><span class="path-step__head"><strong>Laboratório SQL</strong><time datetime="PT10M">10 min</time></span><span class="path-step__goal">Objetivo: observar SELECT, INSERT, UPDATE e DELETE em ação.</span></a></li>
+            </ol>
+          </article>
+
+          <article class="path-card glass" data-reveal>
+            <div class="path-card__head">
+              <div><p class="path-card__level">Nível 3</p><h3>Consultas e desempenho</h3></div>
+              <span class="path-card__time">22 min</span>
+            </div>
+            <p class="path-card__goal">Objetivo: relacionar tabelas, interpretar índices e revisar o conteúdo.</p>
+            <ol class="path-list">
+              <li><a class="path-step" href="#join"><span class="path-step__head"><strong>JOIN: combinar tabelas</strong><time datetime="PT8M">8 min</time></span><span class="path-step__goal">Objetivo: distinguir INNER JOIN de LEFT JOIN.</span></a></li>
+              <li><a class="path-step" href="#indice"><span class="path-step__head"><strong>Índice × varredura</strong><time datetime="PT8M">8 min</time></span><span class="path-step__goal">Objetivo: comparar o número de leituras para localizar um registro.</span></a></li>
+              <li><a class="path-step" href="#quiz"><span class="path-step__head"><strong>Quiz relâmpago</strong><time datetime="PT6M">6 min</time></span><span class="path-step__goal">Objetivo: verificar o que aprendeu e decidir o que revisar.</span></a></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JORNADA DE UM CLIQUE =====================
+         A rolagem da página conduz a animação (scrollytelling):
+         a seção é bem alta e o conteúdo fica "grudado" (sticky) na tela. -->
+    <section class="journey" id="jornada" aria-labelledby="jor-titulo">
+      <div class="journey__sticky">
+        <div class="container journey__grid">
+
+          <div class="journey__text">
+            <header class="journey__head">
+              <p class="eyebrow">Role devagar ↓</p>
+              <h2 id="jor-titulo">A jornada de um clique</h2>
+              <p class="journey__lead">Você toca em “Comprar” num app. O que acontece até o pedido ficar salvo? A animação avança conforme você rola a página: suba e desça para rever cada etapa.</p>
+            </header>
+
+            <div class="journey__panel">
+              <div class="journey__dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <ol class="journey__steps" id="jor-steps">
+                <li class="is-active"><b>1 · Você toca em “Comprar”</b><p>Na tela do app, o toque dispara um pedido. Até aqui, nada foi salvo.</p></li>
+                <li><b>2 · O app envia o pedido ao servidor</b><p>O pedido viaja pela internet como uma mensagem. Aqui, um <code>POST /pedidos</code>.</p></li>
+                <li><b>3 · O servidor confere e monta o SQL</b><p>Ele valida o login e o estoque e traduz o pedido em um comando <code>INSERT</code>.</p></li>
+                <li><b>4 · O banco grava o registro</b><p>O SGBD executa o comando: uma nova linha aparece na tabela <code>pedidos</code> e é confirmada.</p></li>
+                <li><b>5 · A resposta volta e a tela confirma</b><p>O banco avisa o servidor, que avisa o app: “Pedido confirmado!”. Tudo em milissegundos.</p></li>
+              </ol>
+              <p class="journey__hint" id="jor-hint">↓ continue rolando</p>
+            </div>
+          </div>
+
+          <div class="journey__scene glass">
+            <svg id="jor-svg" viewBox="0 0 400 580" role="img" aria-labelledby="jor-svg-titulo">
+              <title id="jor-svg-titulo">Um pedido sai do app, passa pelo servidor e vira uma nova linha no banco de dados</title>
+
+              <!-- Trilhos entre os blocos -->
+              <path class="j-trilho" d="M200 135 L200 210"/>
+              <path class="j-trilho" d="M200 350 L200 425"/>
+
+              <!-- App -->
+              <g class="j-no" id="j-app">
+                <rect x="100" y="10" width="200" height="125" rx="20"/>
+                <text x="200" y="40" class="j-titulo">📱 App da loja</text>
+                <g class="j-botao" id="j-btn">
+                  <rect x="140" y="60" width="120" height="38" rx="19"/>
+                  <text x="200" y="85" class="j-botao__txt">Comprar</text>
+                </g>
+                <text x="200" y="120" class="j-ok j-show" id="j-ok">✅ Pedido confirmado!</text>
+              </g>
+
+              <text x="214" y="178" class="j-rotulo j-show" id="j-req">POST /pedidos</text>
+
+              <!-- Servidor -->
+              <g class="j-no" id="j-srv">
+                <rect x="100" y="210" width="200" height="140" rx="20"/>
+                <text x="200" y="240" class="j-titulo">🖥️ Servidor</text>
+                <text x="200" y="265" class="j-check j-show" id="j-c1">✔ login válido</text>
+                <text x="200" y="285" class="j-check j-show" id="j-c2">✔ estoque ok</text>
+                <text x="200" y="316" class="j-sql j-show" id="j-sql1">INSERT INTO pedidos</text>
+                <text x="200" y="332" class="j-sql j-show" id="j-sql2">VALUES ('Ana', 89.90);</text>
+              </g>
+
+              <!-- Banco de dados com mini tabela -->
+              <g class="j-no" id="j-db">
+                <rect x="50" y="425" width="300" height="145" rx="20"/>
+                <text x="200" y="452" class="j-titulo">🗄️ Banco de dados</text>
+                <text x="75" y="476" class="j-th">id</text>
+                <text x="125" y="476" class="j-th">cliente</text>
+                <text x="325" y="476" class="j-th j-fim">total</text>
+
+                <g class="j-linha">
+                  <rect x="62" y="484" width="276" height="22" rx="6"/>
+                  <text x="75" y="499" class="j-td">1</text><text x="125" y="499" class="j-td">Bia</text><text x="325" y="499" class="j-td j-fim">45,00</text>
+                </g>
+                <g class="j-linha">
+                  <rect x="62" y="508" width="276" height="22" rx="6"/>
+                  <text x="75" y="523" class="j-td">2</text><text x="125" y="523" class="j-td">Caio</text><text x="325" y="523" class="j-td j-fim">120,00</text>
+                </g>
+                <!-- Linha nova: desliza para dentro quando o INSERT é executado -->
+                <g class="j-linha j-nova j-show" id="j-nova">
+                  <rect x="62" y="532" width="276" height="22" rx="6"/>
+                  <text x="75" y="547" class="j-td">3</text><text x="125" y="547" class="j-td">Ana</text><text x="325" y="547" class="j-td j-fim">89,90</text>
+                </g>
+              </g>
+
+              <!-- Pacote de dados (posição controlada pela rolagem) -->
+              <g class="j-pacote" id="j-pacote" transform="translate(200 79)">
+                <circle r="18"/><circle r="10"/><circle r="4" class="j-pacote__miolo"/>
+              </g>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DADO × INFORMAÇÃO ===================== -->
+    <section class="section" id="dado-info" aria-labelledby="di-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Passo 1</p>
+          <h2 id="di-titulo">Dado × Informação</h2>
+          <p><strong>Dado</strong> é um valor solto, sem contexto. <strong>Informação</strong> é o dado interpretado, com significado. Clique (ou passe o mouse) em cada card para ver a transformação.</p>
+        </header>
+
+        <div class="grid grid--3 stagger">
+          <!-- Cada .flip é um botão acessível que "vira" para mostrar a informação -->
+          <button class="flip" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__tag">Dado bruto</span>
+                <span class="flip__big">37,5</span>
+                <span class="flip__hint">Toque para interpretar ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Informação</span>
+                <span class="flip__text">A <strong>temperatura</strong> do paciente é de <strong>37,5 °C</strong>: estado febril leve.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__tag">Dado bruto</span>
+                <span class="flip__big">Ana · 9,5 · Redes</span>
+                <span class="flip__hint">Toque para interpretar ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Informação</span>
+                <span class="flip__text"><strong>Ana</strong> tirou <strong>9,5</strong> em <strong>Redes</strong> e está <strong>aprovada</strong>.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__tag">Dado bruto</span>
+                <span class="flip__big">1.248</span>
+                <span class="flip__hint">Toque para interpretar ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Informação</span>
+                <span class="flip__text">A loja vendeu <strong>1.248 produtos</strong> em outubro: <strong>12% a mais</strong> que em setembro.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LINHA DO TEMPO: MODELAGEM ===================== -->
+    <section class="section" id="modelagem" aria-labelledby="mod-titulo">
+      <div class="container container--narrow">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Passo 2</p>
+          <h2 id="mod-titulo">Modelagem de dados em 3 etapas</h2>
+          <p>Role a página: a linha se preenche conforme você avança. Cada etapa deixa o projeto mais próximo do banco de verdade.</p>
+        </header>
+
+        <div class="timeline" id="timeline">
+          <!-- Trilho de fundo e linha que se preenche (animada por scaleY) -->
+          <span class="timeline__track" aria-hidden="true"><span class="timeline__fill" id="timeline-fill"></span></span>
+
+        <ol class="timeline__list">
+
+          <li class="tl-item" data-reveal>
+            <span class="tl-dot" aria-hidden="true">1</span>
+            <article class="card glass tilt">
+              <h3>Modelo Conceitual (DER)</h3>
+              <p>Responde: <strong>“o quê?”</strong>. Mostra as entidades e como elas se relacionam, sem detalhes técnicos. É o desenho que você conversa com o cliente.</p>
+              <div class="mini-der" role="img" aria-label="DER: ALUNO matricula-se em CURSO">
+                <span class="mini-der__box">ALUNO</span>
+                <span class="mini-der__rel">◇ matricula-se</span>
+                <span class="mini-der__box mini-der__box--alt">CURSO</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="tl-item" data-reveal>
+            <span class="tl-dot" aria-hidden="true">2</span>
+            <article class="card glass tilt">
+              <h3>Modelo Lógico</h3>
+              <p>Responde: <strong>“como organizar?”</strong>. Transforma entidades em tabelas, define colunas, a chave primária (<abbr title="Primary Key">PK</abbr>) e a chave estrangeira (<abbr title="Foreign Key">FK</abbr>).</p>
+              <div class="mini-tabelas">
+                <div><b>ALUNO</b><span><i class="pk">PK</i> id</span><span>nome</span><span><i class="fk">FK</i> curso_id</span></div>
+                <div><b>CURSO</b><span><i class="pk">PK</i> id</span><span>nome</span></div>
+              </div>
+            </article>
+          </li>
+
+          <li class="tl-item" data-reveal>
+            <span class="tl-dot" aria-hidden="true">3</span>
+            <article class="card glass tilt">
+              <h3>Modelo Físico (SQL)</h3>
+              <p>Responde: <strong>“como implementar?”</strong>. É o código SQL que cria as tabelas de verdade no SGBD, com tipos de dados e regras.</p>
+              <pre class="code"><code><span class="kw">CREATE TABLE</span> alunos (
+  id       <span class="ty">INT</span> <span class="kw">PRIMARY KEY</span>,
+  nome     <span class="ty">VARCHAR</span>(80),
+  curso_id <span class="ty">INT</span>
+);</code></pre>
+            </article>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PILARES ===================== -->
+    <section class="section" id="pilares" aria-labelledby="pil-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Passo 3</p>
+          <h2 id="pil-titulo">Os pilares da matéria</h2>
+          <p>Passe o mouse sobre os cards: o brilho segue o cursor e o card se inclina em 3D.</p>
+        </header>
+
+        <h3 class="subhead" data-reveal>SGBDs: quem cuida dos dados</h3>
+        <p class="subhead__text" data-reveal>O <strong>SGBD</strong> (Sistema Gerenciador de Banco de Dados) é o software que armazena, protege e consulta os dados.</p>
+
+        <div class="grid grid--3 stagger">
+          <article class="card glass tilt" data-reveal>
+            <span class="card__icon" aria-hidden="true">🐬</span>
+            <h3>MySQL</h3>
+            <p>Um dos mais usados na web. Simples de instalar e muito presente em hospedagens.</p>
+            <p class="tag">Ideal para: sites, lojas e sistemas pequenos e médios</p>
+          </article>
+          <article class="card glass tilt" data-reveal>
+            <span class="card__icon" aria-hidden="true">🐘</span>
+            <h3>PostgreSQL</h3>
+            <p>Robusto e cheio de recursos avançados. Preza muito pela integridade dos dados.</p>
+            <p class="tag">Ideal para: sistemas grandes e consultas complexas</p>
+          </article>
+          <article class="card glass tilt" data-reveal>
+            <span class="card__icon" aria-hidden="true">🪶</span>
+            <h3>SQLite</h3>
+            <p>Leve: o banco inteiro é um único arquivo. Não precisa instalar servidor.</p>
+            <p class="tag">Ideal para: apps de celular, protótipos e estudos</p>
+          </article>
+        </div>
+
+        <h3 class="subhead" data-reveal>Relacional (SQL) × Não-Relacional (NoSQL)</h3>
+        <div class="grid grid--2 stagger">
+          <article class="card glass tilt" data-reveal>
+            <h3 class="accent-cyan">Relacional (SQL)</h3>
+            <p>Dados em <strong>tabelas</strong> com linhas e colunas, ligadas por chaves. A estrutura é definida antes.</p>
+            <ul class="check">
+              <li>Ótimo para dados organizados e consistentes</li>
+              <li>Relações claras entre tabelas</li>
+              <li>Exemplos: MySQL, PostgreSQL, SQLite</li>
+            </ul>
+          </article>
+          <article class="card glass tilt" data-reveal>
+            <h3 class="accent-violet">Não-Relacional (NoSQL)</h3>
+            <p>Dados em formatos flexíveis: <strong>documentos</strong>, chave-valor ou grafos. A estrutura pode mudar com facilidade.</p>
+            <ul class="check check--violet">
+              <li>Ótimo para grandes volumes e dados variados</li>
+              <li>Cresce com facilidade (escalabilidade)</li>
+              <li>Exemplos: MongoDB, Redis</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GLOSSÁRIO INTERATIVO ===================== -->
+    <section class="section" id="glossario" aria-labelledby="glossario-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Consulta rápida</p>
+          <h2 id="glossario-titulo">Glossário de banco de dados</h2>
+          <p>Pesquise uma sigla ou conceito e abra o termo para ver a definição e um exemplo.</p>
+        </header>
+
+        <div class="glossary__search" data-reveal>
+          <label for="glossary-filter">Buscar um termo</label>
+          <div class="glossary__toolbar">
+            <input id="glossary-filter" type="search" autocomplete="off" placeholder="Ex.: PK, índice, transação…" aria-describedby="glossary-count">
+            <button class="btn btn--ghost" id="glossary-clear" type="button">Limpar</button>
+          </div>
+          <p id="glossary-count" class="glossary__count" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="grid grid--3 glossary__grid" id="glossary-list">
+          <details class="glossary__item glass" data-glossary-item data-termo="pk primary key chave primária identificador">
+            <summary><strong>PK</strong><span>Chave primária</span></summary>
+            <p>Coluna (ou conjunto de colunas) que identifica de forma única cada linha de uma tabela. Não deve se repetir.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> <code>alunos.id</code>.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="fk foreign key chave estrangeira relacionamento">
+            <summary><strong>FK</strong><span>Chave estrangeira</span></summary>
+            <p>Coluna que referencia uma chave de outra tabela e representa um relacionamento entre registros.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> <code>alunos.curso_id</code> aponta para <code>cursos.id</code>.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="sgbd sistema gerenciador banco de dados mysql postgresql sqlite">
+            <summary><strong>SGBD</strong><span>Sistema Gerenciador de Banco de Dados</span></summary>
+            <p>Software que permite criar, consultar, atualizar e proteger bancos de dados.</p>
+            <p class="glossary__example"><strong>Exemplos:</strong> MySQL, PostgreSQL e SQLite.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="sql structured query language consulta linguagem">
+            <summary><strong>SQL</strong><span>Linguagem de consulta</span></summary>
+            <p>Linguagem usada principalmente para definir estruturas e consultar ou modificar dados em bancos relacionais.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> <code>SELECT nome FROM alunos;</code></p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="transação transaction conjunto operações atomicidade commit rollback">
+            <summary><strong>Transação</strong><span>Operações tratadas como uma unidade</span></summary>
+            <p>Conjunto de operações que deve ser confirmado por inteiro ou desfeito conforme as regras do banco.</p>
+            <p class="glossary__example"><strong>Comandos:</strong> <code>COMMIT</code> confirma; <code>ROLLBACK</code> desfaz.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="null nulo ausência valor desconhecido">
+            <summary><strong>NULL</strong><span>Valor ausente ou desconhecido</span></summary>
+            <p>Indica que não há um valor conhecido ou informado naquela coluna. Não é o mesmo que zero ou texto vazio.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> aluno ainda sem <code>curso_id</code>.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="índice index busca desempenho estrutura auxiliar">
+            <summary><strong>Índice</strong><span>Estrutura auxiliar de busca</span></summary>
+            <p>Estrutura que pode acelerar buscas por certas colunas, usando espaço extra e podendo aumentar o custo de escrita.</p>
+            <p class="glossary__example"><strong>Analogia:</strong> índice remissivo de um livro.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="join inner left tabelas relacionamento consulta">
+            <summary><strong>JOIN</strong><span>Combinação de tabelas</span></summary>
+            <p>Cláusula SQL que combina linhas de tabelas relacionadas. O tipo de JOIN define quais linhas sem par permanecem.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> <code>LEFT JOIN</code> mantém todas as linhas da tabela à esquerda.</p>
+          </details>
+          <details class="glossary__item glass" data-glossary-item data-termo="prepared statement consulta parametrizada injeção sql segurança placeholder">
+            <summary><strong>Consulta parametrizada</strong><span>SQL separado dos valores</span></summary>
+            <p>Consulta preparada com marcadores para os valores, que são enviados separadamente como parâmetros.</p>
+            <p class="glossary__example"><strong>Exemplo:</strong> <code>WHERE usuario = ?</code> com o valor vinculado à parte.</p>
+          </details>
+        </div>
+        <p class="glossary__empty" id="glossary-empty" hidden>Nenhum termo encontrado. Experimente outra palavra ou limpe a busca.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ACID ===================== -->
+    <section class="section" id="acid" aria-labelledby="acid-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Bônus · Transações</p>
+          <h2 id="acid-titulo">ACID: as 4 garantias de uma transação</h2>
+          <p>Uma <strong>transação</strong> é um conjunto de operações tratado como uma só (como transferir dinheiro). Os bancos relacionais seguem o princípio <strong>ACID</strong> para não perder nem bagunçar os dados. Clique nos cards.</p>
+        </header>
+
+        <div class="grid grid--4 stagger">
+          <button class="flip flip--acid" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__big">A</span>
+                <span class="flip__name">Atomicidade</span>
+                <span class="flip__hint">Toque para entender ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Tudo ou nada</span>
+                <span class="flip__text">A transação inteira acontece ou nada acontece. Se uma etapa falhar, o banco <strong>desfaz</strong> as outras.</span>
+                <span class="flip__ex">Ex.: no Pix, o dinheiro nunca sai de uma conta sem entrar na outra.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip flip--acid" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__big">C</span>
+                <span class="flip__name">Consistência</span>
+                <span class="flip__hint">Toque para entender ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Só regras válidas</span>
+                <span class="flip__text">O banco só passa de um estado <strong>válido</strong> para outro válido. Chaves, tipos e restrições nunca são quebrados.</span>
+                <span class="flip__ex">Ex.: não aceita aluno ligado a um curso que não existe.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip flip--acid" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__big">I</span>
+                <span class="flip__name">Isolamento</span>
+                <span class="flip__hint">Toque para entender ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Sem interferência</span>
+                <span class="flip__text">Transações simultâneas não se atrapalham: cada uma age como se estivesse <strong>sozinha</strong> no banco.</span>
+                <span class="flip__ex">Ex.: dois clientes disputam o último ingresso e só um consegue comprar.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip flip--acid" type="button" aria-pressed="false" data-reveal>
+            <span class="flip__inner">
+              <span class="flip__face flip__front glass">
+                <span class="flip__big">D</span>
+                <span class="flip__name">Durabilidade</span>
+                <span class="flip__hint">Toque para entender ↻</span>
+              </span>
+              <span class="flip__face flip__back glass">
+                <span class="flip__tag flip__tag--ok">Gravou, ficou</span>
+                <span class="flip__text">Depois de confirmada (<code>COMMIT</code>), a transação <strong>sobrevive</strong> a queda de energia ou travamento.</span>
+                <span class="flip__ex">Ex.: o pedido confirmado continua lá depois que o servidor reinicia.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Simulador de Atomicidade: sucesso (COMMIT) × falha (ROLLBACK) -->
+        <div class="atomic glass" data-reveal>
+          <h3>Teste a Atomicidade ao vivo</h3>
+          <p>Transferir R$ 100 da Ana para o Bruno são <strong>duas</strong> operações: tirar de uma conta e pôr na outra. Veja o que acontece se tudo der certo e se algo falhar no meio.</p>
+
+          <div class="atomic__stage" id="atomic-stage">
+            <div class="conta" id="conta-a"><span class="conta__nome">Ana</span><strong class="conta__saldo" id="saldo-a">R$ 500</strong></div>
+            <div class="atomic__lane" id="atomic-lane" aria-hidden="true"><span class="moeda" id="moeda">R$</span></div>
+            <div class="conta" id="conta-b"><span class="conta__nome">Bruno</span><strong class="conta__saldo" id="saldo-b">R$ 200</strong></div>
+          </div>
+
+          <div class="atomic__actions">
+            <button class="btn btn--primary" id="at-ok" type="button">✅ Transferir com sucesso</button>
+            <button class="btn btn--ghost" id="at-falha" type="button">⚡ Simular falha no meio</button>
+          </div>
+
+          <pre class="code atomic__log" id="at-log" role="log" aria-live="polite"></pre>
+        </div>
+
+        <aside class="challenge glass" data-desafio data-correta="1" aria-labelledby="desafio-acid-titulo">
+          <p class="eyebrow">Desafio rápido · ACID</p>
+          <h3 id="desafio-acid-titulo">E se a transferência falhar?</h3>
+          <p class="challenge__question">O saldo da Ana foi debitado, mas ocorreu uma falha antes do crédito para Bruno. O que a transação deve fazer?</p>
+          <fieldset class="challenge__options">
+            <legend class="sr-only">Escolha uma resposta</legend>
+            <label><input type="radio" name="desafio-acid" value="0"><span>Confirmar o débito com COMMIT e corrigir depois.</span></label>
+            <label><input type="radio" name="desafio-acid" value="1"><span>Executar ROLLBACK para desfazer o débito não confirmado.</span></label>
+            <label><input type="radio" name="desafio-acid" value="2"><span>Reiniciar o servidor; isso conclui a transferência automaticamente.</span></label>
+          </fieldset>
+          <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir resposta</button></div>
+          <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p>
+          <p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+          <ol data-dicas hidden><li>A operação ainda está dentro de START TRANSACTION e não foi confirmada.</li><li>Pense no comando que cancela e desfaz as alterações pendentes.</li></ol>
+          <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: ROLLBACK.</strong> A atomicidade garante “tudo ou nada”: se uma etapa falha antes do COMMIT, o banco desfaz as alterações da transação, incluindo o débito.</p></details>
+        </aside>
+
+        <pre class="code" data-reveal><code><span class="kw">START TRANSACTION</span>;
+<span class="kw">UPDATE</span> contas <span class="kw">SET</span> saldo = saldo - 100 <span class="kw">WHERE</span> id = 1;
+<span class="kw">UPDATE</span> contas <span class="kw">SET</span> saldo = saldo + 100 <span class="kw">WHERE</span> id = 2;
+<span class="kw">COMMIT</span>;   <span class="cm">-- confirma tudo (ou use ROLLBACK para desfazer)</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ===================== LABORATÓRIO SQL VIVO ===================== -->
+    <section class="section" id="laboratorio" aria-labelledby="lab-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Passo 4 · Prática</p>
+          <h2 id="lab-titulo">Laboratório SQL Vivo</h2>
+          <p>Clique em um comando: ele é digitado no terminal e a tabela reage em tempo real.</p>
+        </header>
+
+        <div class="lab" data-reveal>
+          <div class="lab__controls" role="group" aria-label="Comandos SQL">
+            <button class="cmd" data-cmd="select"><b>SELECT</b><small>Filtrar nota ≥ 7</small></button>
+            <button class="cmd cmd--insert" data-cmd="insert"><b>INSERT</b><small>Adicionar aluno</small></button>
+            <button class="cmd cmd--update" data-cmd="update"><b>UPDATE</b><small>+1 ponto em Redes</small></button>
+            <button class="cmd cmd--delete" data-cmd="delete"><b>DELETE</b><small>Remover nota &lt; 5</small></button>
+            <button class="cmd cmd--reset" data-cmd="reset"><b>↺ Restaurar</b><small>Voltar à tabela original</small></button>
+          </div>
+
+          <div class="lab__screen">
+            <!-- Terminal estilizado -->
+            <div class="terminal glass" aria-label="Terminal SQL">
+              <div class="terminal__bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>mysql — escola_db</span>
+              </div>
+              <pre class="terminal__body"><code><span class="prompt">mysql&gt;</span> <span id="term-text"></span><span class="caret caret--term" aria-hidden="true"></span></code></pre>
+              <p class="terminal__status" id="term-status" role="status" aria-live="polite">Pronto. Escolha um comando.</p>
+            </div>
+
+            <!-- Tabela visual -->
+            <div class="table-wrap glass">
+              <table aria-label="Tabela alunos">
+                <caption class="sr-only">Tabela alunos com id, nome, curso e nota</caption>
+                <thead><tr><th scope="col">id</th><th scope="col">nome</th><th scope="col">curso</th><th scope="col">nota</th></tr></thead>
+                <tbody id="lab-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="challenge glass" data-desafio data-correta="0" aria-labelledby="desafio-sql-titulo">
+          <p class="eyebrow">Desafio rápido · SQL</p>
+          <h3 id="desafio-sql-titulo">Leia a condição do DELETE</h3>
+          <p class="challenge__question">Com a tabela original restaurada, o que <code>DELETE FROM alunos WHERE nota &lt; 5;</code> remove?</p>
+          <fieldset class="challenge__options">
+            <legend class="sr-only">Escolha uma resposta</legend>
+            <label><input type="radio" name="desafio-sql" value="0"><span>Somente Carla e Elisa, cujas notas são menores que 5.</span></label>
+            <label><input type="radio" name="desafio-sql" value="1"><span>Todos os alunos que foram aprovados.</span></label>
+            <label><input type="radio" name="desafio-sql" value="2"><span>Todos os alunos do curso de Redes.</span></label>
+          </fieldset>
+          <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir resposta</button></div>
+          <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p>
+          <p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+          <ol data-dicas hidden><li>Leia o operador &lt; como “menor que”.</li><li>Compare as notas iniciais: Carla 4,5 e Elisa 3,5.</li></ol>
+          <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: Carla e Elisa.</strong> A cláusula WHERE limita o DELETE às linhas cuja nota é menor que 5. Sem WHERE, o comando poderia apagar todas as linhas da tabela.</p></details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== SEGURANÇA E PRIVACIDADE ===================== -->
+    <section class="section" id="seguranca" aria-labelledby="seguranca-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Prática responsável</p>
+          <h2 id="seguranca-titulo">Segurança e cuidado com os dados</h2>
+          <p>Uma consulta correta também precisa proteger o sistema e as pessoas. Os exemplos abaixo são didáticos; não executam comandos reais.</p>
+        </header>
+
+        <div class="security__queries grid grid--2">
+          <article class="security-card glass" data-reveal>
+            <h3 class="accent-violet">Risco: concatenar entrada no SQL</h3>
+            <pre class="code"><code>sql = "SELECT id FROM usuarios WHERE usuario = '" + entrada + "';"</code></pre>
+            <p>Se a entrada contiver texto como <code>' OR '1'='1</code>, ela pode alterar a lógica da consulta quando é concatenada como código.</p>
+          </article>
+          <article class="security-card glass" data-reveal>
+            <h3 class="accent-cyan">Proteção: consulta parametrizada</h3>
+            <p><strong>Exemplo com Python e SQLite:</strong></p>
+            <pre class="code"><code>sql = "SELECT id FROM usuarios WHERE usuario = ?;"
+cursor.execute(sql, (entrada,))</code></pre>
+            <p>O valor é enviado separado do comando e não vira código SQL. O placeholder <code>?</code> é usado pelo SQLite; a sintaxe varia conforme o driver.</p>
+          </article>
+        </div>
+
+        <div class="security__practices grid grid--3">
+          <article class="security-card glass" data-reveal>
+            <h3>Backups que podem ser restaurados</h3>
+            <ul class="check">
+              <li>Automatize cópias e monitore se foram concluídas.</li>
+              <li>Mantenha uma cópia isolada do ambiente principal e proteja-a com criptografia.</li>
+              <li>Teste a restauração periodicamente; arquivo de backup sem teste não garante recuperação.</li>
+            </ul>
+          </article>
+          <article class="security-card glass" data-reveal>
+            <h3>Privacidade desde o projeto</h3>
+            <ul class="check">
+              <li>Recolha apenas os dados necessários para a finalidade.</li>
+              <li>Restrinja acesso por função e evite dados pessoais em logs e exemplos.</li>
+              <li>Defina prazos de retenção e descarte seguro, observando regras aplicáveis, como a LGPD.</li>
+            </ul>
+          </article>
+          <article class="security-card glass" data-reveal>
+            <h3>Menor privilégio</h3>
+            <ul class="check">
+              <li>Use contas separadas para aplicação, administração e leitura.</li>
+              <li>Conceda somente as permissões indispensáveis a cada função.</li>
+              <li>Não salve senhas em texto puro nem as inclua no código-fonte.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subhead security__challenge-title" data-reveal>Desafios de segurança</h3>
+        <div class="grid grid--3 security__challenges">
+          <aside class="challenge glass" data-desafio data-correta="1" aria-labelledby="desafio-injection-titulo">
+            <p class="eyebrow">Missão 1 · SQL injection</p>
+            <h3 id="desafio-injection-titulo">Proteja a busca de usuário</h3>
+            <p class="challenge__question">Qual forma dificulta que uma entrada maliciosa altere a estrutura da consulta?</p>
+            <fieldset class="challenge__options"><legend class="sr-only">Escolha uma resposta</legend>
+              <label><input type="radio" name="desafio-injection" value="0"><span>Montar o SQL concatenando a entrada recebida.</span></label>
+              <label><input type="radio" name="desafio-injection" value="1"><span>Usar um placeholder e vincular o valor como parâmetro.</span></label>
+              <label><input type="radio" name="desafio-injection" value="2"><span>Remover apenas as aspas com uma substituição manual.</span></label>
+            </fieldset>
+            <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir</button></div>
+            <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p><p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+            <ol data-dicas hidden><li>Não deixe que os caracteres digitados virem parte do comando.</li><li>Use o recurso do driver que separa instrução e valores.</li></ol>
+            <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: placeholder com parâmetro vinculado.</strong> Consultas parametrizadas tratam a entrada como dado, não como código SQL. Validação também ajuda, mas não substitui essa separação.</p></details>
+          </aside>
+
+          <aside class="challenge glass" data-desafio data-correta="1" aria-labelledby="desafio-backup-titulo">
+            <p class="eyebrow">Missão 2 · Backup</p>
+            <h3 id="desafio-backup-titulo">Confira seu plano de recuperação</h3>
+            <p class="challenge__question">A equipe faz cópias automáticas, mas nunca testou restaurá-las. Qual próximo passo é mais importante?</p>
+            <fieldset class="challenge__options"><legend class="sr-only">Escolha uma resposta</legend>
+              <label><input type="radio" name="desafio-backup" value="0"><span>Manter todas as cópias no mesmo computador do banco.</span></label>
+              <label><input type="radio" name="desafio-backup" value="1"><span>Fazer um teste de restauração e manter cópia isolada e protegida.</span></label>
+              <label><input type="radio" name="desafio-backup" value="2"><span>Considerar que a cópia funciona só porque o arquivo existe.</span></label>
+            </fieldset>
+            <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir</button></div>
+            <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p><p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+            <ol data-dicas hidden><li>Um backup só ajuda se os dados puderem ser recuperados.</li><li>Pense em testar a restauração e proteger a cópia de falhas do ambiente principal.</li></ol>
+            <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: testar a restauração e manter uma cópia isolada e protegida.</strong> O teste confirma que o procedimento funciona; a cópia isolada reduz o risco de um incidente atingir ao mesmo tempo o banco e seus backups.</p></details>
+          </aside>
+
+          <aside class="challenge glass" data-desafio data-correta="2" aria-labelledby="desafio-privacidade-titulo">
+            <p class="eyebrow">Missão 3 · Privacidade</p>
+            <h3 id="desafio-privacidade-titulo">Compartilhe só o necessário</h3>
+            <p class="challenge__question">Uma equipe precisa analisar erros do sistema. Qual prática reduz exposição de dados pessoais?</p>
+            <fieldset class="challenge__options"><legend class="sr-only">Escolha uma resposta</legend>
+              <label><input type="radio" name="desafio-privacidade" value="0"><span>Dar acesso irrestrito aos dados completos para toda a equipe.</span></label>
+              <label><input type="radio" name="desafio-privacidade" value="1"><span>Copiar senhas e dados pessoais para os logs de diagnóstico.</span></label>
+              <label><input type="radio" name="desafio-privacidade" value="2"><span>Usar dados minimizados ou mascarados e acesso conforme a função.</span></label>
+            </fieldset>
+            <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir</button></div>
+            <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p><p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+            <ol data-dicas hidden><li>Os registros de diagnóstico não precisam revelar mais dados do que o necessário.</li><li>Combine minimização com permissões adequadas a cada função.</li></ol>
+            <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: usar dados minimizados ou mascarados e acesso por função.</strong> Isso limita a exposição sem impedir a análise. Dados sensíveis não devem ser colocados em logs sem necessidade e proteção apropriada.</p></details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JOIN ANIMADO ===================== -->
+    <section class="section" id="join" aria-labelledby="join-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Relacionamentos</p>
+          <h2 id="join-titulo">JOIN: juntando tabelas</h2>
+          <p>Os dados ficam separados em tabelas para não repetir informação. O <strong>JOIN</strong> junta tudo de volta, ligando a <strong>chave estrangeira</strong> (<code>curso_id</code>) à <strong>chave primária</strong> da outra tabela (<code>id</code>). Veja a ligação acontecer, linha por linha, e compare <strong>INNER</strong> com <strong>LEFT</strong>.</p>
+        </header>
+
+        <div class="join glass" id="join-box" data-reveal>
+          <div class="join__controls">
+            <div class="seg" role="group" aria-label="Tipo de JOIN">
+              <button class="seg__btn is-active" type="button" data-tipo="inner" aria-pressed="true">INNER JOIN</button>
+              <button class="seg__btn" type="button" data-tipo="left" aria-pressed="false">LEFT JOIN</button>
+            </div>
+            <button class="btn btn--primary" id="join-go" type="button">▶ Executar</button>
+          </div>
+
+          <pre class="code join__sql"><code id="join-sql"></code></pre>
+
+          <!-- O SVG fica por cima das duas tabelas e desenha as ligações -->
+          <div class="join__palco" id="join-palco">
+            <svg class="join__svg" id="join-svg" aria-hidden="true"></svg>
+
+            <div class="mini-tab">
+              <h3>alunos</h3>
+              <table id="tb-alunos" aria-label="Tabela alunos">
+                <thead><tr><th scope="col"><i class="pk">PK</i> id</th><th scope="col">nome</th><th scope="col"><i class="fk">FK</i> curso_id</th></tr></thead>
+                <tbody>
+                  <tr data-nome="Ana" data-fk="1"><td>1</td><td>Ana</td><td class="col-fk">1</td></tr>
+                  <tr data-nome="Bruno" data-fk="2"><td>2</td><td>Bruno</td><td class="col-fk">2</td></tr>
+                  <tr data-nome="Carla" data-fk="1"><td>3</td><td>Carla</td><td class="col-fk">1</td></tr>
+                  <tr data-nome="Diego" data-fk="3"><td>4</td><td>Diego</td><td class="col-fk">3</td></tr>
+                  <tr data-nome="Elisa" data-fk=""><td>5</td><td>Elisa</td><td class="col-fk"><em class="nulo">NULL</em></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mini-tab">
+              <h3>cursos</h3>
+              <table id="tb-cursos" aria-label="Tabela cursos">
+                <thead><tr><th scope="col"><i class="pk">PK</i> id</th><th scope="col">nome</th></tr></thead>
+                <tbody>
+                  <tr data-id="1" data-nome="Informática"><td>1</td><td>Informática</td></tr>
+                  <tr data-id="2" data-nome="Redes"><td>2</td><td>Redes</td></tr>
+                  <tr data-id="3" data-nome="Eletrotécnica"><td>3</td><td>Eletrotécnica</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mini-tab join__res">
+            <h3>resultado do join</h3>
+            <table aria-label="Resultado do JOIN">
+              <thead><tr><th scope="col">aluno</th><th scope="col">curso</th></tr></thead>
+              <tbody id="join-res"></tbody>
+            </table>
+          </div>
+
+          <p class="join__status" id="join-status" role="status" aria-live="polite">Clique em Executar para ver a ligação, linha por linha.</p>
+        </div>
+        <aside class="challenge glass" data-desafio data-correta="1" aria-labelledby="desafio-join-titulo">
+          <p class="eyebrow">Desafio rápido · JOIN</p>
+          <h3 id="desafio-join-titulo">Mantenha quem não tem curso</h3>
+          <p class="challenge__question">Elisa tem <code>curso_id = NULL</code>. Qual consulta mantém Elisa no resultado, mesmo sem um curso correspondente?</p>
+          <fieldset class="challenge__options">
+            <legend class="sr-only">Escolha uma resposta</legend>
+            <label><input type="radio" name="desafio-join" value="0"><span>INNER JOIN, porque inclui todas as linhas da tabela da esquerda.</span></label>
+            <label><input type="radio" name="desafio-join" value="1"><span>LEFT JOIN, porque preserva todas as linhas de alunos.</span></label>
+            <label><input type="radio" name="desafio-join" value="2"><span>DELETE JOIN, porque substitui o valor NULL.</span></label>
+          </fieldset>
+          <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir resposta</button></div>
+          <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p>
+          <p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+          <ol data-dicas hidden><li>INNER JOIN só mantém linhas que encontram correspondência dos dois lados.</li><li>Procure o JOIN que conserva todas as linhas da tabela escrita à esquerda.</li></ol>
+          <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: LEFT JOIN.</strong> Como alunos está à esquerda, o LEFT JOIN mantém Elisa e preenche com NULL as colunas de cursos sem correspondência. O INNER JOIN a deixaria de fora.</p></details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== CORRIDA: ÍNDICE × VARREDURA ===================== -->
+    <section class="section" id="indice" aria-labelledby="idx-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Desempenho</p>
+          <h2 id="idx-titulo">Corrida: com índice × sem índice</h2>
+          <p>Uma tabela tem 64 registros e você quer achar um deles. <strong>Sem índice</strong>, o banco lê um por um. <strong>Com índice</strong>, ele descarta metade dos registros a cada passo, como quem abre o dicionário no meio. Escolha um <code>id</code> e largue a corrida!</p>
+        </header>
+
+        <div class="race glass" id="race" data-reveal>
+          <div class="race__controls">
+            <label for="race-alvo">Procurar o <code>id</code> = <output id="race-valor" for="race-alvo">47</output></label>
+            <input type="range" id="race-alvo" min="1" max="64" value="47">
+            <button class="btn btn--primary" id="race-go" type="button">🏁 Largar!</button>
+          </div>
+
+          <pre class="code race__sql"><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> alunos <span class="kw">WHERE</span> id = <span id="race-sql-id">47</span>;</code></pre>
+
+          <div class="race__lanes">
+            <article class="lane" id="lane-scan">
+              <h3>🐢 Sem índice <small>lê um por um</small></h3>
+              <div class="lane__grid" id="grid-scan" aria-hidden="true"></div>
+              <p class="lane__stat"><span id="stat-scan">0</span> leituras</p>
+            </article>
+            <article class="lane" id="lane-idx">
+              <h3>🚀 Com índice <small>corta pela metade</small></h3>
+              <div class="lane__grid" id="grid-idx" aria-hidden="true"></div>
+              <p class="lane__stat"><span id="stat-idx">0</span> leituras</p>
+            </article>
+          </div>
+
+          <p class="race__result" id="race-result" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="challenge glass" data-desafio data-correta="2" aria-labelledby="desafio-indice-titulo">
+          <p class="eyebrow">Desafio rápido · Desempenho</p>
+          <h3 id="desafio-indice-titulo">Quando o índice ajuda?</h3>
+          <p class="challenge__question">Para buscar um registro perto do fim de uma tabela grande e ordenada, por que um índice pode reduzir o trabalho?</p>
+          <fieldset class="challenge__options">
+            <legend class="sr-only">Escolha uma resposta</legend>
+            <label><input type="radio" name="desafio-indice" value="0"><span>Porque elimina a necessidade de armazenar os registros.</span></label>
+            <label><input type="radio" name="desafio-indice" value="1"><span>Porque impede qualquer alteração nos dados da tabela.</span></label>
+            <label><input type="radio" name="desafio-indice" value="2"><span>Porque permite localizar chaves sem ler todas as linhas uma a uma.</span></label>
+          </fieldset>
+          <div class="challenge__actions"><button class="btn btn--ghost" type="button" data-dica>Mostrar dica 1</button><button class="btn btn--primary" type="button" data-conferir>Conferir resposta</button></div>
+          <p class="challenge__hint" data-dica-texto role="status" aria-live="polite" hidden></p>
+          <p class="challenge__feedback" data-feedback role="status" aria-live="polite"></p>
+          <ol data-dicas hidden><li>Compare a busca binária da animação com a varredura sequencial.</li><li>O índice é uma estrutura auxiliar de busca; ele não substitui os dados.</li></ol>
+          <details class="challenge__answer" data-answer hidden><summary>Ver resposta e explicação</summary><p><strong>Resposta: a terceira alternativa.</strong> Uma estrutura de índice pode guiar a busca e evitar a leitura sequencial de todas as linhas. Ela ocupa espaço adicional e pode aumentar o custo de escrita, portanto não é gratuita.</p></details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== MERCADO ===================== -->
+    <section class="section" id="mercado" aria-labelledby="mer-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Passo 5</p>
+          <h2 id="mer-titulo">Onde um Técnico em Informática usa isso?</h2>
+          <p>Quase todo sistema tem um banco de dados por trás. Veja onde você pode atuar:</p>
+        </header>
+
+        <div class="grid grid--4 stagger">
+          <article class="card glass tilt market" data-reveal>
+            <span class="market__icon" aria-hidden="true">🛒</span>
+            <h3>E-commerce</h3>
+            <p>Produtos, estoque, clientes e pedidos. Cada compra vira um registro.</p>
+          </article>
+          <article class="card glass tilt market" data-reveal>
+            <span class="market__icon" aria-hidden="true">🎓</span>
+            <h3>Sistemas escolares</h3>
+            <p>Alunos, notas, frequência e boletins consultados em segundos.</p>
+          </article>
+          <article class="card glass tilt market" data-reveal>
+            <span class="market__icon" aria-hidden="true">📲</span>
+            <h3>Apps mobile</h3>
+            <p>Perfis, mensagens e histórico sincronizados entre celular e servidor.</p>
+          </article>
+          <article class="card glass tilt market" data-reveal>
+            <span class="market__icon" aria-hidden="true">🛡️</span>
+            <h3>Suporte e infraestrutura</h3>
+            <p>Backups, permissões de acesso e recuperação de dados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-titulo">
+      <div class="container container--narrow">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Hora de testar</p>
+          <h2 id="quiz-titulo">Quiz relâmpago</h2>
+          <p>Cinco perguntas sobre o que você viu aqui. O feedback aparece na hora e o seu melhor resultado fica salvo neste navegador.</p>
+        </header>
+
+        <div class="quiz glass" id="quiz-box" data-reveal>
+          <div class="quiz__bar" aria-hidden="true"><span id="quiz-bar"></span></div>
+          <p class="quiz__count" id="quiz-count"></p>
+          <h3 class="quiz__question" id="quiz-question" tabindex="-1"></h3>
+          <div class="quiz__options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <p class="quiz__feedback" id="quiz-feedback" aria-live="polite"></p>
+          <button class="btn btn--primary" id="quiz-next" type="button" hidden>Próxima pergunta →</button>
+
+          <div class="quiz__final" id="quiz-final" hidden>
+            <p class="quiz__score" id="quiz-score"></p>
+            <p id="quiz-msg"></p>
+            <p class="quiz__best" id="quiz-best"></p>
+            <button class="btn btn--ghost" id="quiz-restart" type="button">↺ Refazer o quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer__line"><strong>Resumo:</strong> dado é bruto, informação tem sentido → modele (conceitual → lógico → físico) → escolha um SGBD → use SQL para criar a estrutura e trabalhar com os dados.</p>
+      <p class="footer__copy">© <span id="ano">2026</span> · Projeto educacional · Disciplina de Banco de Dados · <a href="#topo">Voltar ao topo ↑</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
