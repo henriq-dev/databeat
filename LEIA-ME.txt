@@ -1,16 +1,21 @@
 SITE RESPONSIVO — BANCO DE DADOS EM MOVIMENTO
 
-1. Extraia todos os arquivos deste pacote ZIP para a mesma pasta.
-2. Abra index.html em um navegador atualizado. Mantenha style.css, responsive.css, script.js e a pasta audio juntos do HTML.
-3. Para integrar ao projeto atual, copie os arquivos desta versão, inclusive a pasta audio, para a mesma pasta do site e preserve a folha style.css original.
+1. Extraia o pacote mantendo a estrutura de pastas: index.html, vercel.json, assets/ e audio/ devem ficar no mesmo diretório-raiz do site.
+2. Para testar localmente, abra index.html em um navegador atualizado. Para publicar no Vercel, defina esta pasta como raiz do projeto para que o vercel.json seja aplicado.
+3. Os estilos e o JavaScript ficam em assets/; as faixas ficam em audio/. Os nomes incluem os primeiros 16 caracteres do SHA-256 do conteúdo. Não substitua um arquivo mantendo o mesmo nome: conteúdo alterado deve receber um novo hash e as referências correspondentes devem ser atualizadas.
+
+CACHE E VERSIONAMENTO
+- index.html usa revalidação imediata (max-age=0, must-revalidate), para que novas referências sejam verificadas no deploy seguinte.
+- Os caminhos em assets/ e audio/ recebem cache por um ano com immutable. Essa política é segura porque cada mudança de conteúdo deve gerar um caminho diferente.
+- Ao alterar CSS, JavaScript ou áudio, recalcule o hash SHA-256, salve o arquivo com o novo nome e atualize as referências no HTML e, para as faixas, também no JavaScript do player. O vercel.json usa regras por pasta e não precisa mudar enquanto os recursos continuarem versionados.
+- Mantenha arquivos antigos por um período após o deploy se houver chance de usuários ainda estarem com uma página aberta apontando para a versão anterior.
 
 RECURSOS EDUCACIONAIS
-- Layout adaptável a celulares, tablets e telas grandes, com navegação por teclado e menu móvel.
+- Layout adaptável a celulares, tablets, telas grandes e ultrawide, com navegação por teclado e menu móvel.
 - Trilhas por nível com objetivos de aprendizagem e tempos estimados.
 - Desafios com dicas graduais, feedback e explicações.
 - Glossário pesquisável de conceitos como PK, FK, SGBD, índice, JOIN e consultas parametrizadas.
 - Seção de segurança com prevenção de SQL injection, backups restauráveis, privacidade e menor privilégio.
 - Player com cinco faixas instrumentais originais. Ordem: piano ambiente → lo-fi para estudar → synth tecnológico → aventura fantástica → chiptune retrô. Avança automaticamente, usa uma transição curta entre faixas e recomeça a lista ao final; também permite escolher a faixa, pausar, ajustar o volume e avançar na posição. A música não começa até apertar Tocar.
 - Equalizador decorativo em ciano e violeta que anima durante a reprodução e respeita a configuração de movimento reduzido.
-
-A folha responsive.css complementa o style.css original e pode ser ajustada sem substituir os estilos-base. Os anexos originais enviados pelo usuário foram preservados separadamente.
+- O CSS responsivo complementa a folha de estilos-base e inclui duas colunas no glossário entre 900 e 1023 px, além de containers progressivamente mais largos a partir de 1600 px.
