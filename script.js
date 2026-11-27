@@ -1533,7 +1533,7 @@ $("#ano").textContent = new Date().getFullYear();
 
 /* ---------- PLAYER DE TRILHAS SONORAS ---------- */
 function iniciarPlayerMusica() {
-  const player = $("#music-player");
+  const player = $(".music-player");
   if (!player) return;
 
   const audioPrincipal = $("#music-audio", player);
