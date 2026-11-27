@@ -1572,6 +1572,7 @@ function iniciarPlayerMusica() {
   let tokenReproducao = 0;
   const TEMPO_CROSSFADE = 1200;
   const INICIO_CROSSFADE = 1.6;
+  const PREPARAR_PROXIMA_ANTECEDENCIA = 12;
 
   const audioAtual = () => players[slotAtual];
   const audioSeguinte = () => players[1 - slotAtual];
@@ -1656,7 +1657,6 @@ function iniciarPlayerMusica() {
     atualizaIndicador();
     atualizaTempo();
     informaReproducao();
-    prepararSeguinte();
   }
 
   function animarCrossfade() {
@@ -1700,7 +1700,6 @@ function iniciarPlayerMusica() {
     carregar(slotAtual, indiceAtual);
     if (ativa.ended) ativa.currentTime = 0;
     ativa.volume = volumeBase;
-    prepararSeguinte();
     atualizaTempo();
     ativa.play().then(() => {
       if (token !== tokenReproducao || ativa !== audioAtual()) return;
@@ -1777,7 +1776,10 @@ function iniciarPlayerMusica() {
     audio.addEventListener("timeupdate", () => {
       if (audio !== audioAtual()) return;
       atualizaTempo();
-      if (Number.isFinite(audio.duration) && audio.duration - audio.currentTime <= INICIO_CROSSFADE) iniciarCrossfade();
+      if (!Number.isFinite(audio.duration)) return;
+      const restante = audio.duration - audio.currentTime;
+      if (restante <= PREPARAR_PROXIMA_ANTECEDENCIA) prepararSeguinte();
+      if (restante <= INICIO_CROSSFADE) iniciarCrossfade();
     });
     audio.addEventListener("loadedmetadata", () => { if (audio === audioAtual()) atualizaTempo(); });
     audio.addEventListener("play", atualizaIndicador);

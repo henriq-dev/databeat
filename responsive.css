@@ -37,6 +37,10 @@ button, a, input[type="range"] { touch-action: manipulation; }
   .nav a { min-height: 40px; font-size: clamp(0.76rem, 0.86vw, 0.88rem); }
 }
 
+@media (min-width: 900px) and (max-width: 1023px) {
+  .glossary__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 899px) {
   .menu-toggle { min-width: 44px; min-height: 44px; place-items: center; }
   .journey__sticky { padding-top: max(4.25rem, env(safe-area-inset-top)); }
